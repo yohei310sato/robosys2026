@@ -11,8 +11,8 @@ res=0
 
 ### NORMAL INPUT ###
 out=$(printf "1 2 3\n4 5\n" | ./robosys)
+[ "$?" = 0 ]                 || ng "$LINENO"
 expected=$'1 2 3\n4 5'
-[ "$?" = 0 ]               || ng "$LINENO"
 [ "${out}" = "${expected}" ] || ng "$LINENO"
 
 out=$(printf "温度: 23.5度, 補正: -1.5\n" | ./robosys)
