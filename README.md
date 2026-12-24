@@ -1,4 +1,4 @@
-# robosysコマンド
+# extract_numbersコマンド
 
 ![test](https://github.com/yohei310sato/robosys2026/actions/workflows/test.yml/badge.svg)
 
@@ -11,7 +11,7 @@
 ```bash
 $ git clone https://github.com/yohei310sato/robosys2026.git
 $ cd robosys2026
-$ chmod +x robosys
+$ chmod +x extract_numbers
 ```
 
 ## 使い方
@@ -19,7 +19,7 @@ $ chmod +x robosys
 標準入力にテキストを渡すと、含まれる数値（負の数や小数を含む）を1行ごとに抽出して出力します。数値が含まれない行は出力されません。
 
 ```bash
-$ printf "温度: 23.5度, 補正: -1.5\n数値なし\n値: 10, 20\n" | ./robosys
+$ printf "温度: 23.5度, 補正: -1.5\n数値なし\n値: 10, 20\n" | ./extract_numbers
 23.5 -1.5
 10 20
 ```

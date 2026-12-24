@@ -16,8 +16,8 @@ jobs:
         python-version: ${{ matrix.python-version }}
     - name: Verify shebang and Python environment
       run: |
-        head -n 1 robosys
+        head -n 1 extract_numbers
         which python3
         python3 --version
     - name: All test
-      run: bash -xv ./robosys_test.bash
+      run: bash -xv ./extract_numbers_test.bash
