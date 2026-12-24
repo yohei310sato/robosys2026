@@ -1,5 +1,7 @@
 name: test
-on: push
+on:
+  push:
+  workflow_dispatch:
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -12,5 +14,10 @@ jobs:
       uses: actions/setup-python@v6
       with:
         python-version: ${{ matrix.python-version }}
+    - name: Verify shebang and Python environment
+      run: |
+        head -n 1 robosys
+        which python3
+        python3 --version
     - name: All test
       run: bash -xv ./robosys_test.bash
